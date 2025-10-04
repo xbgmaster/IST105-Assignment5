@@ -1,0 +1,26 @@
+<h1>Welcome to the Interactive Treasure Hunt!  </h1>
+<h1>Enter your details to solve the puzzle and find the treasure.  </h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Solve the Puzzle</button>
+</form>
+
+{% if number_result %}
+  <p><strong>Number Puzzle: </strong></p>
+  <p>{{ number_result }}</p>
+
+  {% if binary_text and vowel_count %}
+    <p><strong>Text Puzzle: </strong></p>
+    <p><strong>- Binary:</strong> {{ binary_text }}</p>
+    <p><strong>- Vowel Count:</strong> {{ vowel_count }}</p>
+  {% endif %}
+
+  {% if treasure_result %}
+    <p><strong>Treasure Hunt: </strong></p>
+    <pre>{{ treasure_result }}</pre>
+  {% endif %}
+{% elif error %}
+  <p style="color:red;"><strong>Error:</strong> {{ error }}</p>
+{% endif %}
