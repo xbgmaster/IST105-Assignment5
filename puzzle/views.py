@@ -2,6 +2,8 @@ from django.shortcuts import render
 from .forms import InputForm
 import math
 import random
+import requests
+
 
 def puzzle(request):
     error = None
@@ -19,7 +21,6 @@ def puzzle(request):
             number_result = number_puzzle(number)
             binary_text, vowel_count = text_puzzle(text)
             treasure_result = treasure_hunt()  
-
         else:
             error = "Invalid input."         
            
@@ -32,8 +33,19 @@ def puzzle(request):
         "binary_text": binary_text,
         "vowel_count": vowel_count,
         "treasure_result": treasure_result,
-        "error": error
+        "error": error,
+        "client_ip": get_instance_public_ip()
     })
+
+def get_instance_public_ip():
+    try:
+        response = requests.get("http://checkip.amazonaws.com", timeout=2)
+        if response.status_code == 200:
+            return response.text.strip()
+    except requests.RequestException:
+        return "IP no disponible"
+
+
 
 def number_puzzle(number):
     if number % 2 == 0:
